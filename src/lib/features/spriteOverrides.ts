@@ -7,6 +7,12 @@
 export const REGIONAL_ARTWORK_IDS: Record<string, number> = {
   "Persian-Alola": 10108,
   "Samurott-Hisui": 10236,
+  // Reg M-D forms. Verified: PokeAPI pokemon.csv ids, each URL checked (200).
+  "Rotom-Fan": 10011,
+  "Tauros-Paldea-Combat": 10250,
+  "Greninja-Bond": 10116,
+  "Tatsugiri-Droopy": 10258,
+  "Tatsugiri-Stretchy": 10259,
 };
 
 // 2. Items that genuinely don't exist yet in the PokeAPI sprites CDN -
@@ -156,4 +162,9 @@ export const MEGA_ARTWORK_IDS: Record<string, number> = {
   "Swampert-Mega": 10064,
   "Tyranitar-Mega": 10049,
   "Venusaur-Mega": 10033,
+  // Reg M-D Megas. Verified: PokeAPI pokemon.csv ids, each URL checked (200).
+  "Latias-Mega": 10062,
+  "Latios-Mega": 10063,
+  "Mega Heatran": 10311,
+  "Mega Tatsugiri": 10322,
 };

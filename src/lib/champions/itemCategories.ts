@@ -51,6 +51,8 @@ const POWER = new Set([
   "Spell Tag",
   "Twisted Spoon",
   "Binding Band",
+  "Choice Band",
+  "Choice Specs",
 ]);
 
 const STAT = new Set([
@@ -67,6 +69,10 @@ const STAT = new Set([
   "Wide Lens",
   "Zoom Lens",
   "Bright Powder",
+  "Assault Vest",
+  "Weakness Policy",
+  "Adrenaline Orb",
+  "Mirror Herb",
 ]);
 
 const EFFECT = new Set([

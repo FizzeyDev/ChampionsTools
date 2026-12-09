@@ -88,6 +88,63 @@ export function computeStats(
   return stats;
 }
 
+interface AttackerPatch {
+  attacker?: PokemonState;
+  field?: FieldState;
+  basePower?: number;
+  /** Ability name to show in the calc description. */
+  abilityLabel?: string;
+}
+
+/** Champions mechanics that @smogon/calc (gen 9 rules) does not know,
+ * applied per move by adjusting the calc's inputs.
+ *
+ * - Toxic Boost is x2 in Champions (x1.5 in SV). Verified: Showdown's
+ *   champions mod (chainModify(2)) and Pokebase's 1.3.0 notes. A base-power
+ *   modifier of x2 chained with the others is exactly the same as doubling
+ *   the move's base power, so the calc runs with the move's power doubled and
+ *   without the poison status (which only matters for Toxic Boost and Facade,
+ *   whose own x2 is folded into the power too).
+ * - Flash Fire's Fire Boost stays after Mega Evolution. Verified: the
+ *   18 Nov 2026 announcement coverage and Showdown's champions mod. The calc
+ *   only applies the boost through the Flash Fire ability, so for a Fire move
+ *   the attacker runs as Flash Fire (triggered). Infiltrator's screen bypass
+ *   (Mega Chandelure) is kept by turning off the defender's screens. */
+export function championsAttackerPatch(
+  attacker: PokemonState,
+  field: FieldState,
+  move: Move
+): AttackerPatch {
+  if (
+    attacker.ability === "Toxic Boost" &&
+    (attacker.status === "psn" || attacker.status === "tox") &&
+    move.category === "Physical" &&
+    move.bp > 0
+  ) {
+    const facade = move.named("Facade") ? 2 : 1;
+    return {
+      attacker: { ...attacker, status: "" },
+      basePower: move.bp * 2 * facade,
+      abilityLabel: "Toxic Boost",
+    };
+  }
+  if (attacker.fireBoost && move.hasType("Fire") && move.category !== "Status") {
+    if (attacker.ability === "Flash Fire") return { attacker: { ...attacker, abilityOn: true } };
+    const patch: AttackerPatch = {
+      attacker: { ...attacker, ability: "Flash Fire", abilityOn: true },
+      abilityLabel: "Flash Fire",
+    };
+    if (attacker.ability === "Infiltrator") {
+      patch.field = {
+        ...field,
+        defenderSide: { ...field.defenderSide, isReflect: false, isLightScreen: false, isAuroraVeil: false },
+      };
+    }
+    return patch;
+  }
+  return {};
+}
+
 export function computeMoveResults(
   attacker: PokemonState,
   defender: PokemonState,
@@ -112,11 +169,26 @@ export function computeMoveResults(
     const moveName = moves[i];
     if (!moveName) continue;
     try {
-      const move = new Move(champGen, moveName, {
+      const baseOverrides: Record<string, unknown> = targetOverride ? { target: targetOverride } : {};
+      let move = new Move(champGen, moveName, {
         isCrit: !!attacker.critMoves[i],
-        overrides: targetOverride ? ({ target: targetOverride } as never) : undefined,
+        overrides: Object.keys(baseOverrides).length ? (baseOverrides as never) : undefined,
       });
-      const result = calculate(champGen, atk.clone(), def.clone(), move, f.clone());
+      const patch = championsAttackerPatch(attacker, field, move);
+      if (patch.basePower !== undefined) {
+        move = new Move(champGen, moveName, {
+          isCrit: !!attacker.critMoves[i],
+          overrides: { ...baseOverrides, basePower: patch.basePower } as never,
+        });
+      }
+      const result = calculate(
+        champGen,
+        patch.attacker ? buildPokemon(patch.attacker) : atk.clone(),
+        def.clone(),
+        move,
+        patch.field ? buildField(patch.field) : f.clone()
+      );
+      if (patch.abilityLabel) result.rawDesc.attackerAbility = patch.abilityLabel;
       const range = result.range();
       const percent: [number, number] = [
         Math.round((range[0] / maxHP) * 1000) / 10,

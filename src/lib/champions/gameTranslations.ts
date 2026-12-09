@@ -349,6 +349,42 @@ export const SPECIES_FR: Record<string, string> = {
   "Wyrdeer": "Cerbyllin",
   "Zoroark": "Zoroark",
   "Zoroark-Hisui": "Zoroark de Hisui",
+  // Reg M-D (2 Dec 2026) and forms added with it. Verified: PokeAPI CSV
+  // (pokemon_species_names / pokemon_form_names, French). Mega names are
+  // the official Legends Z-A / ORAS ones.
+  "Cobalion": "Cobaltium",
+  "Cryogonal": "Hexagel",
+  "Dondozo": "Oyacata",
+  "Flamigo": "Flamenroule",
+  "Flygon": "Libégon",
+  "Grafaiai": "Tag-Tag",
+  "Greninja-Bond": "Amphinobi Synergie",
+  "Grumpig": "Groret",
+  "Heatran": "Heatran",
+  "Kecleon": "Kecleon",
+  "Latias": "Latias",
+  "Latias-Mega": "Méga-Latias",
+  "Latios": "Latios",
+  "Latios-Mega": "Méga-Latios",
+  "Mega Heatran": "Méga-Heatran",
+  "Mega Tatsugiri": "Méga-Nigirigon",
+  "Porygon-Z": "Porygon-Z",
+  "Regice": "Regice",
+  "Regidrago": "Regidrago",
+  "Regieleki": "Regieleki",
+  "Regigigas": "Regigigas",
+  "Regirock": "Regirock",
+  "Registeel": "Registeel",
+  "Rotom-Fan": "Motisma Hélice",
+  "Seviper": "Séviper",
+  "Squawkabilly": "Tapatoès",
+  "Tatsugiri": "Nigirigon",
+  "Tatsugiri-Droopy": "Nigirigon Forme Affalée",
+  "Tatsugiri-Stretchy": "Nigirigon Forme Raide",
+  "Tauros-Paldea-Combat": "Tauros de Paldéa Race Combative",
+  "Terrakion": "Terrakium",
+  "Virizion": "Viridium",
+  "Zangoose": "Mangriff",
 };
 
 export const MOVES_FR: Record<string, string> = {
@@ -1038,6 +1074,16 @@ export const MOVES_FR: Record<string, string> = {
   "Zap Cannon": "Élecanon",
   "Zen Headbutt": "Psykoud'Boul",
   "Zing Zap": "Électrikipik",
+  // Moves re-enabled by Champions (hidden in the Gen 9 dex). Verified: PokeAPI CSV.
+  "Burn Up": "Flamme Ultime",
+  "Corrosive Gas": "Gaz Corrosif",
+  "Electrify": "Électrisation",
+  "Light of Ruin": "Lumière du Néant",
+  "Meteor Assault": "Joute Astrale",
+  "Octolock": "Octoprise",
+  "Snap Trap": "Troquenard",
+  "Storm Throw": "Yama Arashi",
+  "Trick-or-Treat": "Halloween",
 };
 
 export const ABILITIES_FR: Record<string, string> = {
@@ -1352,6 +1398,9 @@ export const ABILITIES_FR: Record<string, string> = {
   "Fire Mane": "Crinière de Feu",
   "Mega Sol": "Méga-Soleil",
   "Piercing Drill": "Transperceuse",
+  // Reg M-D. Verified: Pokébip "nouveaux talents" (row with the Mega
+  // Tatsugiri icon, same effect text).
+  "Special Order": "Saveur Spéciale",
 };
 
 export const ITEMS_FR: Record<string, string> = {
@@ -1521,6 +1570,19 @@ export const ITEMS_FR: Record<string, string> = {
   "Wise Glasses": "Lunettes Sages",
   "Yache Berry": "Baie Nanone",
   "Zoom Lens": "Lentille Zoom",
+  // Reg M-D (2 Dec 2026). Verified: PokeAPI CSV (item_names, French).
+  "Adrenaline Orb": "Orbe Frousse",
+  "Assault Vest": "Veste de Combat",
+  "Choice Band": "Bandeau Choix",
+  "Choice Specs": "Lunettes Choix",
+  "Flame Orb": "Orbe Flamme",
+  "Heatranite": "Heatranite",
+  "Latiasite": "Latiasite",
+  "Latiosite": "Latiosite",
+  "Mirror Herb": "Feuille Copieuse",
+  "Tatsugirinite": "Nigirigonite",
+  "Toxic Orb": "Orbe Toxique",
+  "Weakness Policy": "Vulné-Assurance",
 };
 
 export const NATURES_FR: Record<string, string> = {

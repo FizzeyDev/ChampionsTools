@@ -13,6 +13,7 @@ import { META_SETS } from "./metaSets";
 import { CHAMPIONS_ITEM_NAMES, MEGA_STONES, NEW_MEGA_STONES } from "./items";
 import { getItemCategory, type ItemCategory } from "./itemCategories";
 import { getMoveDescription, getAbilityDescription, getItemDescription } from "./descriptions";
+import { applyMoveOverrides } from "./corrections";
 import { computeTypeChart } from "../calc/typeChart";
 import type { StatsTable } from "../calc/types";
 
@@ -126,8 +127,11 @@ export function getMoveInfo(name: string): MoveInfo | null {
   if (moveCache.has(name)) return moveCache.get(name)!;
   // Some moves Champions allows are hidden ("Past") in the Gen 9 dex: fall
   // back to the raw dex for those (see RESTORED_MOVES in corrections.ts).
+  // Champions' own move changes (corrections.ts MOVE_OVERRIDES) are applied.
   const gm = gen.moves.get(norm(name) as never);
-  const raw = gm && (gm as { exists?: boolean }).exists !== false ? gm : Dex.moves.get(name);
+  const raw = applyMoveOverrides(
+    (gm && (gm as { exists?: boolean }).exists !== false ? gm : Dex.moves.get(name)) as object
+  );
   const m = raw as
     | {
         name: string;

@@ -53,6 +53,16 @@ const P: Record<string, [string, string]> = {
   "speed.ability.hint.Unburden": ["Held item consumed", "Objet consommé"],
   "speed.ability.hint.Quick Feet": ["Has a status condition", "Sous statut"],
   "speed.ability.hint.Speed Boost": ["One turn elapsed (+1 stage)", "Un tour écoulé (+1 stage)"],
+  "app.regulation": [
+    "Data up to date with Regulation {id} ({start} - {end}, UTC)",
+    "Données à jour du règlement {id} ({start} - {end}, UTC)",
+  ],
+  "card.fireBoost": ["Flash Fire boost active (kept after Mega)", "Boost de Torche actif (conservé après Méga)"],
+  "card.fireBoost.hint": [
+    "In Champions, the Fire Boost from Flash Fire stays after Mega Evolution: Fire moves deal x1.5.",
+    "Dans Champions, le boost de Torche reste après la Méga-Évolution : les capacités Feu font x1,5.",
+  ],
+  "speed.ability.hint.Slow Start": ["First 5 turns (Speed halved)", "5 premiers tours (Vitesse divisée par 2)"],
   "speed.ability.noSpeedAbility": ["No speed ability", "Aucun talent de vitesse"],
   "speed.paralysis": ["Paralysis (halves Speed)", "Paralysie (Vitesse /2)"],
   "speed.paraShort": ["Para", "Para"],

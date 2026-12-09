@@ -7,7 +7,7 @@ import { STAT_KEYS, type StatKey } from "@/lib/calc/gen";
 import { getMoveInfo, getSpeciesInfo, allAbilitiesOf } from "@/lib/champions/data";
 import { getChampionsMoveset } from "@/lib/champions/moveset";
 import { getMetaSet } from "@/lib/champions/metaSets";
-import { toFrenchNature } from "@/lib/champions/gameTranslations";
+import { toFrench, toFrenchNature } from "@/lib/champions/gameTranslations";
 import {
   defaultGlobal,
   defaultRowConfig,
@@ -166,7 +166,7 @@ export default function PokemonSheet() {
                 <div className="flex flex-wrap gap-2">
                   {(info.isMega ? [info.baseSpecies] : info.megaForms).map((n) => (
                     <button key={n} type="button" className="pill-btn" onClick={() => openSpecies(n)}>
-                      {n}
+                      {locale === "fr" ? toFrench("species", n) : n}
                     </button>
                   ))}
                 </div>

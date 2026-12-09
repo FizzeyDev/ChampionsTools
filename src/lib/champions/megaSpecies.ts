@@ -1,5 +1,6 @@
 import { Generations } from "@pkmn/data";
 import { Dex } from "@pkmn/dex";
+import { applyMoveOverrides } from "./corrections";
 
 // This module builds its own Generations instance (instead of importing
 // from ../gen) to avoid a circular import, since gen.ts also needs
@@ -15,10 +16,8 @@ const gen9 = gens.get(9);
 //    verified against Serebii's Champions stat rankings
 //    (serebii.net/pokedex-champions/stat/*.shtml), not assumed or guessed.
 // Still pending (confirmed ability/type from the Champions ability table,
-// stats not yet verified): Scovillain. There's also a newer Reg M-C update
-// adding Mega Salamence, Mega Golisopod, Mega Baxcalibur and ~20 new base
-// Pokémon (Rillaboom, Mabosstiff...) - see champions/pokedex.ts for the
-// current status of that list.
+// stats not yet verified): Scovillain. Reg M-C (Salamence, Golisopod,
+// Baxcalibur) and Reg M-D (Latias, Latios, Heatran, Tatsugiri) Megas are in.
 
 interface MegaDef {
   name: string; // display name in the species picker
@@ -92,6 +91,10 @@ const CLASSIC_MEGA_BASE_SPECIES = [
   "Venusaur",
   "Lucario",
   "Garchomp",
+  // Reg M-D (2 Dec 2026). Verified: Serebii's Regulation M-D page lists
+  // Mega Latias and Mega Latios; classic ORAS stats from the dex.
+  "Latias",
+  "Latios",
 ];
 
 const megaDefs: MegaDef[] = [];
@@ -396,6 +399,29 @@ megaDefs.push({
   ability: "Tough Claws",
 });
 
+// Reg M-D additions (2 Dec 2026), Legends Z-A Megas.
+// Verified: Serebii's Champions Pokédex (heatran/, tatsugiri/) and Regulation
+// M-D page, plus the game data in @pkmn/dex 0.11.2 / Showdown's champions mod
+// (same types, ability and stats). Totals 700 and 575.
+megaDefs.push({
+  name: "Mega Heatran",
+  baseSpeciesName: "Heatran",
+  types: ["Fire", "Steel"],
+  baseStats: { hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67 },
+  ability: "Water Compaction",
+});
+// The game has one Mega per Tatsugiri form (Curly/Droopy/Stretchy), but all
+// three share the same types, stats and ability (Special Order), and the form
+// only matters for Dondozo's Order Up through Commander, which the Mega no
+// longer has. One entry is enough for the calculator.
+megaDefs.push({
+  name: "Mega Tatsugiri",
+  baseSpeciesName: "Tatsugiri",
+  types: ["Dragon", "Water"],
+  baseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
+  ability: "Special Order",
+});
+
 export const MEGA_SPECIES_NAMES = megaDefs.map((m) => m.name);
 
 const megaById = new Map(megaDefs.map((m) => [m.name.toLowerCase().replace(/[^a-z0-9]/g, ""), m]));
@@ -438,7 +464,18 @@ export const champGen = {
       return gen9.items[Symbol.iterator]();
     },
   },
-  moves: gen9.moves,
+  // Champions move changes (power, accuracy, type, flags...) from
+  // corrections.ts, so the damage calc uses the Champions numbers. Moves
+  // re-enabled by Champions but hidden in the Gen 9 dex fall back to the raw dex.
+  moves: {
+    get(id: string) {
+      const m = gen9.moves.get(id as never);
+      return applyMoveOverrides(m && m.exists !== false ? m : (Dex.moves.get(id) as never));
+    },
+    [Symbol.iterator]() {
+      return gen9.moves[Symbol.iterator]();
+    },
+  },
   types: gen9.types,
   natures: gen9.natures,
   species: {

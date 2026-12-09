@@ -18,7 +18,7 @@ import { getSavedPokemons, savePokemon } from "@/lib/features/savedPokemon";
 import { STAT_POINT_BUDGET, evToSp } from "@/lib/champions/statPoints";
 import { computeStats } from "@/lib/calc/calcEngine";
 import { getBaseStats } from "@/lib/champions/baseStats";
-import { getSpeciesAbilities } from "@/lib/features/speciesAbilities";
+import { canKeepFireBoost, getSpeciesAbilities } from "@/lib/features/speciesAbilities";
 import { getChampionsMoveset } from "@/lib/champions/moveset";
 import { autofillForSpecies } from "@/lib/features/autofillSpecies";
 import { getMetaSet } from "@/lib/champions/metaSets";
@@ -459,6 +459,21 @@ export default function PokemonCard({
             />
             {t("card.abilityOn")}
           </label>
+          {canKeepFireBoost(state.species) && (
+            <label
+              className="flex items-center gap-2 text-sm"
+              style={{ color: "var(--color-ink-soft)" }}
+              title={t("card.fireBoost.hint")}
+            >
+              <input
+                type="checkbox"
+                checked={!!state.fireBoost}
+                onChange={(e) => update("fireBoost", e.target.checked)}
+                className="field-checkbox"
+              />
+              {t("card.fireBoost")}
+            </label>
+          )}
           <label className="flex items-center gap-2 text-sm" style={{ color: "var(--color-ink-soft)" }}>
             <input
               type="checkbox"

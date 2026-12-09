@@ -22,6 +22,13 @@ const PRESETS: Preset[] = [
   { name: "Quiver Dance", kind: "move", patch: { spa: 1, spd: 1, spe: 1 } },
   { name: "Shell Smash", kind: "move", patch: { atk: 2, spa: 2, spe: 2, def: -1, spd: -1 } },
   { name: "Intimidate", kind: "ability", patch: { atk: -1 } },
+  // Reg M-D. Commander: Dondozo with an allied Tatsugiri in its mouth gets +2
+  // to all five stats, whatever Tatsugiri's form. Verified: Serebii's
+  // Champions Pokédex (Tatsugiri) and Showdown's champions mod.
+  { name: "Commander", kind: "ability", patch: { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 } },
+  // Mega Tatsugiri's Special Order: +1 Sp. Atk on entry. Verified: Serebii
+  // (Tatsugiri page) and the game data.
+  { name: "Special Order", kind: "ability", patch: { spa: 1 } },
 ];
 
 const KEYS = ["atk", "def", "spa", "spd", "spe"] as const;

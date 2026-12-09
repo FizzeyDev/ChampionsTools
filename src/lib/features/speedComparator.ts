@@ -43,7 +43,8 @@ export interface SpeedRowConfig {
    * exact ability name to assume. */
   abilityChoice: string;
   /** Manual-trigger abilities: Unburden (item consumed), Quick Feet (has a
-   * status), Speed Boost (one turn passed, +1 stage). */
+   * status), Speed Boost (one turn passed, +1 stage), Slow Start (still in
+   * its first 5 turns, Speed halved). */
   abilityOn: boolean;
   /** Fields the user edited on this row: they ignore the global setting. */
   overrides: Partial<Record<OverrideKey, boolean>>;
@@ -115,6 +116,8 @@ export const SPEED_ABILITIES: Record<string, "weather" | "terrain" | "manual"> =
   Unburden: "manual",
   "Quick Feet": "manual",
   "Speed Boost": "manual",
+  // Regigigas (Reg M-D): Attack and Speed halved for its first 5 turns.
+  "Slow Start": "manual",
 };
 
 function abilityTriggered(ability: string, weather: string, terrain: string): boolean {
@@ -323,6 +326,8 @@ export function computeRowSpeed(row: ResolvedRow): number {
   const kind = row.ability ? SPEED_ABILITIES[row.ability] : undefined;
   const manualOn = kind === "manual" && row.abilityOn;
   const unburden = row.ability === "Unburden" && manualOn;
+  // Slow Start halves Speed while active: the engine applies it when on.
+  const slowStart = row.ability === "Slow Start" && manualOn;
   // Speed Boost isn't modelled by the engine (it ramps up each turn): treat
   // "on" as one turn elapsed = +1 stage.
   const stageBonus = row.ability === "Speed Boost" && manualOn ? 1 : 0;
@@ -339,7 +344,7 @@ export function computeRowSpeed(row: ResolvedRow): number {
     teraType: "",
     useTera: false,
     status,
-    abilityOn: unburden,
+    abilityOn: unburden || slowStart,
     alliesFainted: 0,
     evs: { ...defaultStats(0), spe: spToEv(row.sp) },
     ivs: defaultStats(31),

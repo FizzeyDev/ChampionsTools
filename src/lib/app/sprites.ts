@@ -1,4 +1,3 @@
-import { gen } from "../calc/gen";
 import { champGen } from "../champions/megaSpecies";
 import { REGIONAL_ARTWORK_IDS, MISSING_ITEM_SPRITES, MEGA_ARTWORK_IDS, ITEM_SPRITE_ALIASES } from "../features/spriteOverrides";
 
@@ -89,7 +88,7 @@ export function itemSpriteUrl(item: string | undefined): string | null {
 }
 
 export function moveInfo(move: string): { type?: string; category?: string; bp?: number } {
-  const m = gen.moves.get(move);
+  const m = champGen.moves.get(move);
   if (!m) return {};
   return { type: m.type, category: m.category, bp: m.basePower };
 }

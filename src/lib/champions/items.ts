@@ -1,11 +1,11 @@
 // Exact item pool for Pokémon Champions, curated from the in-game item list
 // (Serebii's Champions ItemDex, cross-checked against the game's own item
 // listing). This is deliberately NOT the full Gen 9 competitive item pool -
-// Champions launched with a smaller, more classic set. Notably absent versus
-// modern VGC: Choice Band, Choice Specs, Assault Vest, Heavy-Duty Boots,
-// Rocky Helmet, Eviolite, Booster Energy, Covert Cloak, Loaded Dice, Safety
-// Goggles, Weakness Policy, Clear Amulet, Air Balloon. If/when Champions adds
-// these in a future update, add them to HOLD_ITEMS below.
+// Champions launched with a smaller, more classic set, and each regulation
+// adds a few (Air Balloon and Rocky Helmet in M-C; Choice Band, Choice Specs,
+// Assault Vest and Weakness Policy in M-D). Still absent versus modern VGC:
+// Heavy-Duty Boots, Eviolite, Booster Energy, Covert Cloak, Loaded Dice,
+// Safety Goggles, Clear Amulet. When Champions adds more, add them below.
 
 export const HOLD_ITEMS = [
   "Big Root",
@@ -66,6 +66,16 @@ export const HOLD_ITEMS = [
   "Red Card",
   "Rocky Helmet",
   "Terrain Extender",
+  // Regulation M-D additions (2 Dec 2026). Verified: Serebii's Regulation
+  // M-D page and the Reg M-C banlist of Showdown's champions mod.
+  "Adrenaline Orb",
+  "Assault Vest",
+  "Choice Band",
+  "Choice Specs",
+  "Flame Orb",
+  "Mirror Herb",
+  "Toxic Orb",
+  "Weakness Policy",
 ];
 
 export const BERRIES = [
@@ -181,8 +191,8 @@ export const MEGA_STONES: { item: string; species: string }[] = [
   { item: "Victreebelite", species: "Victreebel" },
 ];
 
-// Reg M-C additions - names confirmed against Bulbapedia's Mega Stone
-// category listing (not guessed).
+// Reg M-C and M-D additions - names confirmed against Bulbapedia's Mega Stone
+// category listing and the game data (not guessed).
 export const NEW_MEGA_STONES: { item: string; species: string }[] = [
   { item: "Salamencite", species: "Salamence" },
   { item: "Golisopite", species: "Golisopod" },
@@ -193,6 +203,12 @@ export const NEW_MEGA_STONES: { item: string; species: string }[] = [
   { item: "Absolite Z", species: "Absol" },
   { item: "Garchompite Z", species: "Garchomp" },
   { item: "Lucarionite Z", species: "Lucario" },
+  // Reg M-D additions. Verified: Serebii's Regulation M-D page and the dex
+  // (each stone's megaStone mapping). Tatsugirinite works for all 3 forms.
+  { item: "Latiasite", species: "Latias" },
+  { item: "Latiosite", species: "Latios" },
+  { item: "Heatranite", species: "Heatran" },
+  { item: "Tatsugirinite", species: "Tatsugiri" },
 ];
 
 export const CHAMPIONS_ITEM_NAMES = [

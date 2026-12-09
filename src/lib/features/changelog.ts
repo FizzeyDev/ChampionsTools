@@ -19,6 +19,42 @@ export interface ChangelogEntry {
  * the next bump. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.1.0",
+    date: "2026-12-08",
+    notes: [
+      {
+        tag: "new",
+        en: "Regulation M-D - 24 new Pokémon (Heatran, Latias, Latios, the Regis, Cobalion, Terrakion, Virizion, Dondozo, Tatsugiri, Greninja with Battle Bond...) and 4 new Megas: Mega Latias, Mega Latios, Mega Heatran and Mega Tatsugiri.",
+        fr: "Règlement M-D - 24 nouveaux Pokémon (Heatran, Latias, Latios, les Regis, Cobaltium, Terrakium, Viridium, Oyacata, Nigirigon, Amphinobi avec Synergie...) et 4 nouvelles Méga : Méga-Latias, Méga-Latios, Méga-Heatran et Méga-Nigirigon.",
+      },
+      {
+        tag: "new",
+        en: "8 new items: Choice Band, Choice Specs, Assault Vest, Weakness Policy, Toxic Orb, Flame Orb, Adrenaline Orb and Mirror Herb, plus the 4 new Mega Stones.",
+        fr: "8 nouveaux objets : Bandeau Choix, Lunettes Choix, Veste de Combat, Vulné-Assurance, Orbe Toxique, Orbe Flamme, Orbe Frousse et Feuille Copieuse, plus les 4 nouvelles Méga-Gemmes.",
+      },
+      {
+        tag: "update",
+        en: "Every Pokémon now has its real Champions movepool (taken from the game data and checked against Serebii), including the 1.3.0 additions: Psych Up, Play Rough for the Eeveelutions, Roost, Slack Off, Tailwind and Wonder Room.",
+        fr: "Chaque Pokémon a maintenant son vrai movepool de Champions (tiré des données du jeu et vérifié sur Serebii), y compris les ajouts de la 1.3.0 : Boost, Câlinerie pour les Évolitions, Atterrissage, Paresse, Vent Arrière et Zone Étrange.",
+      },
+      {
+        tag: "update",
+        en: "Patch 1.3.0 balance: Rock Slide 95% accuracy and 20% flinch, Screech, Metal Sound, Steel Wing and Frost Breath 100% accuracy, Toxic Boost now x2. Champions' own move changes (Psyshield Bash 90, Moonblast 10%, Make It Rain -2 Sp. Atk...) are now used everywhere, including the damage calc.",
+        fr: "Équilibrage 1.3.0 : Éboulement 95 % de précision et 20 % d'apeurement, Grincement, Strido-Son, Ailes d'Acier et Souffle Glacé 100 % de précision, Rage Poison passe à x2. Les changements d'attaques propres à Champions (Sprint Bouclier 90, Pouvoir Lunaire 10 %, Ruée d'Or -2 Atq. Spé., etc.) sont maintenant utilisés partout, calcul de dégâts compris.",
+      },
+      {
+        tag: "new",
+        en: "Calculator - a \"Flash Fire boost\" toggle for Megas that keep it after Mega Evolving (Mega Heatran, Mega Chandelure...), Commander and Special Order boost presets, and Slow Start in Speed Tiers.",
+        fr: "Calculateur - une case \"Boost de Torche\" pour les Méga qui le gardent après la Méga-Évolution (Méga-Heatran, Méga-Lugulabre...), des préréglages Commandant et Saveur Spéciale, et Début Calme dans les Speed Tiers.",
+      },
+      {
+        tag: "fix",
+        en: "Added Squawkabilly, Fan Rotom and Combat Breed Paldean Tauros, which were legal but missing.",
+        fr: "Ajout de Tapatoès, Motisma Hélice et Tauros de Paldéa Race Combative, légaux mais absents.",
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-10-28",
     notes: [

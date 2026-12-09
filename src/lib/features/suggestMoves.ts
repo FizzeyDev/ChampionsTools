@@ -1,4 +1,3 @@
-import { gen } from "../calc/gen";
 import { champGen } from "../champions/megaSpecies";
 
 /** Status moves valuable enough to suggest even though they deal no direct
@@ -53,7 +52,7 @@ const STRONG_STATUS = new Set([
 ]);
 
 function scoreMove(moveName: string, stabTypes: Set<string>, betterStat: "atk" | "spa" | "even"): number {
-  const m = gen.moves.get(moveName as never);
+  const m = champGen.moves.get(moveName);
   if (!m) return -1;
   if (m.category === "Status") {
     return STRONG_STATUS.has(m.name) ? 60 : 5;

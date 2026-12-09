@@ -57,7 +57,7 @@ test("keys built dynamically exist for every value they can take", () => {
     "speed.preset.": ["maxPlus", "maxNeutral", "zero", "scarf"],
     "sheet.speed.": ["zero", "maxNeutral", "maxPlus", "scarf", "tailwind"],
     "db.cat.": ["Physical", "Special", "Status"],
-    "speed.ability.hint.": ["Unburden", "Quick Feet", "Speed Boost"],
+    "speed.ability.hint.": ["Unburden", "Quick Feet", "Speed Boost", "Slow Start"],
   };
   for (const [prefix, values] of Object.entries(groups)) {
     for (const v of values) {

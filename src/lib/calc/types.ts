@@ -13,6 +13,10 @@ export interface PokemonState {
   useTera: boolean;
   status: string;
   abilityOn: boolean;
+  /** Flash Fire's "Fire Boost" status, kept after Mega Evolution in
+   * Champions (e.g. Heatran -> Mega Heatran). Independent of the current
+   * ability. Optional so older saves and links stay valid. */
+  fireBoost?: boolean;
   alliesFainted: number;
   evs: StatsTable;
   ivs: StatsTable;

@@ -28,6 +28,7 @@ import { defaultField, defaultPokemon } from "@/lib/calc/types";
 import { autofillForSpecies } from "@/lib/features/autofillSpecies";
 import { buildShareUrl, readStateFromLocation } from "@/lib/share/shareLink";
 import { useLocale } from "@/lib/i18n/LocaleContext";
+import { CURRENT_REGULATION, formatRegulationDate } from "@/lib/champions/regulation";
 import type { PokemonState } from "@/lib/calc/types";
 
 export default function Home() {
@@ -551,6 +552,13 @@ export default function Home() {
 
         <footer className="flex flex-col items-center gap-1 pb-6 pt-2 text-center text-xs text-ink-dim sm:text-sm">
           <p className="max-w-2xl">{t("app.footer")}</p>
+          <p>
+            {t("app.regulation", {
+              id: CURRENT_REGULATION.id,
+              start: formatRegulationDate(CURRENT_REGULATION.start, locale),
+              end: formatRegulationDate(CURRENT_REGULATION.end, locale),
+            })}
+          </p>
         </footer>
         </div>
       </div>
